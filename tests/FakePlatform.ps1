@@ -24,7 +24,7 @@ function Get-CeFakeState {
 function Test-CeAdmin { return [bool]$script:Fake.Admin }
 $script:FakeNow = [datetime]'2026-12-20T12:00:00'
 function Get-CeNow { return $script:FakeNow }
-function Get-CeAllEvents { param([int]$Days = 30) return $script:Fake.Events }
+function Get-CeAllEvents { param([int]$Days = 30); return $script:Fake.Events }
 function Get-CeMinidumps { return @($script:Fake.Minidumps) }
 function Get-CeDiskHealth { return @($script:Fake.DiskHealth) }
 function Find-CeDebugger { return $script:Fake.Debugger }
@@ -42,5 +42,5 @@ function Get-CeRegValue {
     if ($script:Fake.Reg.ContainsKey($k)) { $v = $script:Fake.Reg[$k]; return [pscustomobject]@{ Exists = $true; Value = $v.Value; Kind = $v.Kind } }
     return [pscustomobject]@{ Exists = $false; Value = $null; Kind = $null }
 }
-function Set-CeRegValue { param([string]$Path, [string]$Name, $Value, [string]$Kind) $script:Fake.Reg[$Path + '|' + $Name] = @{ Value = $Value; Kind = $Kind } }
-function Remove-CeRegValue { param([string]$Path, [string]$Name) $script:Fake.Reg.Remove($Path + '|' + $Name) }
+function Set-CeRegValue { param([string]$Path, [string]$Name, $Value, [string]$Kind); $script:Fake.Reg[$Path + '|' + $Name] = @{ Value = $Value; Kind = $Kind } }
+function Remove-CeRegValue { param([string]$Path, [string]$Name); $script:Fake.Reg.Remove($Path + '|' + $Name) }

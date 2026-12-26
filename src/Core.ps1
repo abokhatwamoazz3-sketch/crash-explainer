@@ -28,7 +28,7 @@ function Register-CeCheck {
 }
 
 function Get-CeChecks { return @($script:CeChecks.Values) }
-function Get-CeCheck { param([string]$Id) return $script:CeChecks[$Id] }
+function Get-CeCheck { param([string]$Id); return $script:CeChecks[$Id] }
 
 function Get-CeCheckFiles {
     param([Parameter(Mandatory)][string]$Folder)

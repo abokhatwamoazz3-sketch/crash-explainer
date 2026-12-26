@@ -7,7 +7,7 @@ function Use-CeProfile {
     Reset-CeFake -Profile $p
     return (Get-CeFacts)
 }
-function Get-CeTestResult { param($Facts, [string]$Id) return @(Invoke-CeChecks -Facts $Facts -Only @($Id))[0].Result }
+function Get-CeTestResult { param($Facts, [string]$Id); return @(Invoke-CeChecks -Facts $Facts -Only @($Id))[0].Result }
 
 It 'every check is complete and has a unique id' {
     Assert-True (@(Get-CeChecks).Count -ge 10)

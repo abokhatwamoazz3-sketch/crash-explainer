@@ -237,4 +237,4 @@ function ConvertFrom-CeDebuggerOutput {
     return [pscustomobject]$r
 }
 
-function Format-CeDate { param([datetime]$Time) return $Time.ToString('MMM d, HH:mm', [Globalization.CultureInfo]::InvariantCulture) }
+function Format-CeDate { param([datetime]$Time); return $Time.ToString('MMM d, HH:mm', [Globalization.CultureInfo]::InvariantCulture) }
